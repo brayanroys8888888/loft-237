@@ -4,6 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>LOFT 237 — Boutique de Mode, Douala</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='18' fill='%23233ce0'/%3E%3Ctext x='50' y='70' font-family='Arial Black,Arial,sans-serif' font-weight='900' font-size='56' fill='%23f2eee6' text-anchor='middle'%3EL%3C/text%3E%3C/svg%3E">
+<meta name="theme-color" content="#233ce0">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -30,7 +32,7 @@ h1,h2,h3{font-family:'Anton',sans-serif;font-weight:400;text-transform:uppercase
 .ph.dark{background:linear-gradient(150deg,var(--ink-2),var(--ink))}
 .ph.dark::after{color:rgba(242,238,230,.28)}
 
-nav{position:fixed;inset:0 0 auto;z-index:200;display:flex;justify-content:space-between;align-items:center;padding:22px 40px;transition:.35s}
+nav{position:fixed;inset:0 0 auto;z-index:300;display:flex;justify-content:space-between;align-items:center;padding:22px 40px;transition:.35s}
 nav.solid{padding:13px 40px;background:rgba(242,238,230,.95);backdrop-filter:blur(8px);border-bottom:2px solid var(--ink)}
 .logo{font-family:'Anton';font-size:23px}
 .logo b{color:var(--cobalt)}
@@ -40,9 +42,18 @@ nav.solid{padding:13px 40px;background:rgba(242,238,230,.95);backdrop-filter:blu
 .nlinks a:hover::after{width:100%}
 .nbtn{background:var(--ink);color:var(--bone);padding:10px 22px;font-size:11px;letter-spacing:.06em;text-transform:uppercase;font-weight:600;transition:.3s}
 .nbtn:hover{background:var(--cobalt)}
-.burger{display:none;width:22px;height:14px;position:relative}
-.burger i{position:absolute;left:0;width:100%;height:2px;background:var(--ink)}
+.burger{display:none;width:22px;height:14px;position:relative;z-index:260;cursor:pointer}
+.burger i{position:absolute;left:0;width:100%;height:2px;background:var(--ink);transition:transform .35s ease,top .35s ease,background .3s ease}
 .burger i:first-child{top:0}.burger i:last-child{top:12px}
+.burger.open i{background:var(--bone)}
+.burger.open i:first-child{top:6px;transform:rotate(45deg)}
+.burger.open i:last-child{top:6px;transform:rotate(-45deg)}
+
+.mobile-menu{position:fixed;inset:0;z-index:250;background:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:30px;opacity:0;visibility:hidden;transform:translateY(-14px);transition:opacity .4s ease,transform .4s ease,visibility 0s linear .4s}
+.mobile-menu.open{opacity:1;visibility:visible;transform:translateY(0);transition:opacity .4s ease,transform .4s ease,visibility 0s linear 0s}
+.mobile-menu a{font-family:'Anton',sans-serif;font-size:30px;color:var(--bone);text-transform:uppercase}
+.mobile-menu a.mm-cta{margin-top:10px;background:var(--coral);color:var(--ink);padding:15px 36px;font-family:'Space Grotesk',sans-serif;font-size:12px;letter-spacing:.06em;text-transform:uppercase;font-weight:600}
+body.menu-open{overflow:hidden}
 
 /* HERO poster block */
 .hero{display:grid;grid-template-columns:.85fr 1.15fr;min-height:100vh}
@@ -181,6 +192,14 @@ footer{padding:60px 0 30px;border-top:2px solid var(--ink)}
   <a class="nbtn" href="https://wa.me/237697028981" target="_blank">Commander</a>
   <div class="burger"><i></i><i></i></div>
 </nav>
+
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#story">Boutique</a>
+  <a href="#lookbook">Lookbook</a>
+  <a href="#collections">Collections</a>
+  <a href="#contact">Commander</a>
+  <a class="mm-cta" href="https://wa.me/237697028981" target="_blank">Commander</a>
+</div>
 
 <header class="hero">
   <div class="hero-l">
@@ -322,6 +341,15 @@ document.querySelectorAll('#ctabs .ctab').forEach(tab=>{
     document.querySelectorAll('.citems').forEach(c=>c.classList.toggle('on',c.dataset.k===k));
   });
 });
+const burger=document.querySelector('.burger'),mmenu=document.getElementById('mobileMenu');
+burger.addEventListener('click',()=>{
+  const open=burger.classList.toggle('open');
+  mmenu.classList.toggle('open',open);
+  document.body.classList.toggle('menu-open',open);
+});
+mmenu.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{
+  burger.classList.remove('open');mmenu.classList.remove('open');document.body.classList.remove('menu-open');
+}));
 </script>
 </body>
 </html>
